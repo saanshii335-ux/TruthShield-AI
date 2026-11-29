@@ -193,14 +193,24 @@ if (confidenceValue) {
 
 }
     /* ==========================================
-       TRUST BAR
-    ========================================== */
+   TRUST BAR
+========================================== */
 
-    if (trustFill) {
-        setTimeout(() => {
-            trustFill.style.width = trustFill.dataset.width + "%";
-        }, 500);
+if (trustFill) {
+
+    const prediction = document.querySelector(".prediction-result")
+        ?.textContent.trim().toUpperCase();
+
+    if (prediction && prediction.includes("REAL")) {
+        trustFill.classList.add("real");
+    } else if (prediction && prediction.includes("FAKE")) {
+        trustFill.classList.add("fake");
     }
+
+    setTimeout(() => {
+        trustFill.style.width = trustFill.dataset.width + "%";
+    }, 500);
+}
 
     /* ==========================================
        AI TYPING EFFECT

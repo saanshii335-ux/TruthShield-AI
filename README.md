@@ -1,108 +1,168 @@
-🛡️ TruthShield AI
+# 🛡️ TruthShield AI
+### AI-Powered Social Media Misinformation Detection System
 
-TruthShield AI is an AI-powered web application designed to detect potential misinformation in social media posts. 
-It combines Machine Learning, OCR, and Google Gemini AI to analyze text and image-based content, providing users with confidence scores,
-AI-generated reasoning, and detection history.
+TruthShield AI is an AI-powered web application designed to identify potentially misleading information in social media posts and online content.
 
-🚀 Features
- 1-Text-based fake news detection
- 2-Image upload with OCR extraction
- 3-Machine Learning prediction
- 4-Confidence score with trust bar
- 5-Google Gemini AI reasoning report
- 6-SQLite detection history
- 7-Responsive drag-and-drop interface
- 8-Cloud deployment using Render
- 
-🛠️ Technologies Used
-1-Python
-2-Flask
-3-HTML5
-4-CSS3
-5-JavaScript
-6-Scikit-learn
-7-TF-IDF Vectorizer
-8-Multinomial Naive Bayes
-9-OCR.Space API
-10-Google Gemini 2.5 Flash
-11-SQLite
-12-Git & GitHub
-13-Render
+It combines Machine Learning, Optical Character Recognition (OCR), and Google Gemini AI to analyse text-based and image-based content, providing classification results, model confidence scores, AI-generated explanations, and detection history.
 
-📂 Project Structure
+## 🚀 Key Features
+
+- **Text-Based Detection:** Analyse text posts for potential misinformation.
+- **Image-Based Detection:** Upload images and extract text using OCR.
+- **Machine Learning Classification:** Classify content as FAKE or REAL.
+- **Confidence Score:** Display the model's estimated prediction confidence.
+- **AI Reasoning Report:** Generate explanations using Google Gemini AI.
+- **Detection History:** Store previous detection records using SQLite.
+- **Interactive Interface:** Responsive design with drag-and-drop image uploads.
+- **Cloud Deployment:** Hosted using Render.
+
+## 🛠️ Technologies Used
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Backend | Flask |
+| Frontend | HTML5, CSS3, JavaScript |
+| Machine Learning | Scikit-learn |
+| Feature Extraction | TF-IDF |
+| Classification Model | Calibrated Linear SVM |
+| Data Processing | Pandas, NumPy |
+| OCR | OCR.Space API |
+| Generative AI | Google Gemini |
+| Database | SQLite |
+| Deployment | Render |
+| Version Control | Git, GitHub |
+
+## 🧠 Machine Learning Approach
+
+TruthShield AI uses a TF-IDF-based text classification pipeline with a calibrated Linear Support Vector Machine (SVM).
+
+The current experimental V3 model was trained using a combined dataset containing approximately 100,588 unique articles after preprocessing and duplicate/conflicting-label removal.
+
+The model produces two classifications:
+
+- `0` – FAKE
+- `1` – REAL
+
+The model also provides estimated class probabilities for displaying prediction confidence.
+
+**Important:** Model predictions are not independent verification of factual claims. Confidence scores should not be interpreted as guaranteed probabilities that an article is true or false.
+
+## ⚙️ Project Workflow
+
+1. User submits text or uploads an image.
+2. OCR extracts text from uploaded images.
+3. Text preprocessing cleans the extracted or submitted content.
+4. TF-IDF converts text into numerical features.
+5. The Machine Learning model predicts FAKE or REAL.
+6. The application calculates the model confidence score.
+7. Google Gemini generates an AI reasoning report.
+8. Detection information is stored in SQLite.
+9. Results are displayed through the web interface.
+
+## 📂 Project Structure
+
+```text
 TruthShield-AI/
+│
+├── datasets/
+│
+├── static/
+│   ├── style.css
+│   └── script.js
+│
+├── templates/
+│   ├── index.html
+│   └── history.html
+│
+├── uploads/
 │
 ├── app.py
 ├── database.py
-├── train_model.py
-├── model.pkl
-├── vectorizer.pkl
+├── text_preprocessing.py
+├── train_model_v3.py
+├── evaluate_generalization.py
+│
+├── model_v3.pkl
+├── vectorizer_v3.pkl
+│
 ├── requirements.txt
-├── templates/
-├── static/
-├── uploads/
-└── Datasets/
+├── README.md
+├── .env
+└── .gitignore
+```
 
-⚙️ Installation
+## 💻 Installation and Setup
 
+### 1. Clone the repository
+
+```bash
 git clone https://github.com/saanshii335-ux/TruthShield-AI.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
 cd TruthShield-AI
+```
+
+### 3. Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file and configure the required API credentials for Google Gemini and OCR.Space.
+
+Never upload API keys or sensitive credentials to GitHub.
+
+### 5. Run the application
+
+```bash
 python app.py
+```
 
-🌐 Live Demo
-Live Application:
-TruthShield AI Live Demo:https://truthshield-ai-bnhh.onrender.com
+Open your browser and visit:
 
-🎯 Project Workflow
+```text
+http://127.0.0.1:5000
+```
 
-User Input
-     │
-     ▼
-Text / Image Upload
-     │
-     ▼
-OCR Extraction (Image)
-     │
-     ▼
-Text Preprocessing
-     │
-     ▼
-TF-IDF Vectorization
-     │
-     ▼
-Machine Learning Prediction
-     │
-     ▼
-Confidence Score
-     │
-     ▼
-Google Gemini AI Reasoning
-     │
-     ▼
-SQLite History
-     │
-     ▼
-Result Display
+## 🌐 Live Application
 
-📷 Screenshots:
-<img width="1660" height="923" alt="Screenshot 2026-07-08 075700" src="https://github.com/user-attachments/assets/78478ec5-9b18-47b6-8759-9544397f4589" />
-<img width="1807" height="968" alt="Screenshot 2026-07-08 075800" src="https://github.com/user-attachments/assets/076e22df-50f7-477d-8854-053600610292" />
+**TruthShield AI – Live Demo**
 
+https://truthshield-ai-bnhh.onrender.com
 
-🔮 Future Improvements
-1-Live fact verification
-2-Multilingual support
-3-BERT/RoBERTa integration
-4-Browser extension
-5-Mobile application(Android App)
-6-User authentication
+## 📊 Model Evaluation
 
-👨‍💻 Developer
-I.Anshith Ahmed |
-Department of Data Science |
-Faculty of Computing |
+The current V3 model achieved:
+
+- Random test split accuracy: 95.93%.
+- WELFake exact-overlap-filtered evaluation accuracy: 52.18%.
+
+These results come from different evaluation settings and should not be directly compared. The WELFake result indicates that further work is needed to improve performance on unfamiliar data sources.
+
+## 🔮 Future Improvements
+
+- Real-time fact verification using trusted news sources.
+- Improved cross-source model generalization.
+- Multilingual misinformation detection.
+- Advanced Transformer models such as BERT and RoBERTa.
+- Browser extension integration.
+- Android mobile application.
+- User authentication and personalised dashboards.
+
+## 👨‍💻 Developer
+
+**I. Anshith Ahmed**
+
+Undergraduate – Department of Data Science  
+Faculty of Computing  
 Sabaragamuwa University of Sri Lanka
 
-📄 License
-This project is developed for educational and research purposes.
+## 📄 License
+
+Developed for educational and research purposes.

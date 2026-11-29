@@ -62,6 +62,12 @@
         <div class="ocr-text">
             <p>{{ ocr_text }}</p>
         </div>
+
+        {% elif prediction %}
+        <h3>📄 Submitted Content</h3>
+        <div class="ocr-text">
+        <p>{{ request.form.get('post', '') }}</p>
+        </div>
         {% endif %}
 
         <h2 style="color:{% if 'REAL' in prediction %}#22c55e{% else %}#ef4444{% endif %};">
@@ -104,6 +110,25 @@
             <div class="report-box">
                 <h4>💡 Recommendation</h4>
                 <p>{{ ai_report.recommendation }}</p>
+            </div>
+            <!-- EVIDENCE ASSESSMENT -->
+            <div class="report-box full-width">
+            <h4>🔎 Evidence Assessment</h4>
+
+            <div class="evidence-item">
+                <h4>✅ Observed Evidence</h4>
+                <p>{{ ai_report.evidence_assessment.observed_evidence }}</p>
+            </div>
+
+            <div class="evidence-item">
+                <h4>🔍 Requires Verification</h4>
+                <p>{{ ai_report.evidence_assessment.requires_verification }}</p>
+            </div>
+
+            <div class="evidence-item">
+                <h4>⚠️ Unverified Information</h4>
+                <p>{{ ai_report.evidence_assessment.unverified_information }}</p>
+            </div>
             </div>
             <div class="report-box full-width">
                 <h4>🧠 Overall AI Reasoning</h4>
@@ -149,9 +174,7 @@
         <div class="disclaimer-header">🛡 Responsible AI Notice</div>
         <div class="disclaimer-content">
             <p>
-                TruthShield AI uses a machine learning model trained on publicly available Kaggle datasets to assess the credibility of social media content.
-                AI-generated reasoning reports are produced by Google Gemini to help explain the prediction.
-                Results are for informational purposes only and should be verified using trusted official sources before making decisions or sharing content.
+                TruthShield AI uses a machine learning model trained on multiple publicly available news datasets to assess the credibility of social media content. AI-generated reasoning reports are produced by Google Gemini to help explain the prediction. Results are for informational purposes only and should be verified using trusted official sources before making decisions or sharing content.
             </p>
         </div>
     </div>

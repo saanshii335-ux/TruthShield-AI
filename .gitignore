@@ -1,5 +1,6 @@
 # Environment variables
 .env
+.env.*
 
 # Python cache
 __pycache__/
@@ -9,8 +10,23 @@ __pycache__/
 detections.db
 
 # Uploaded images
-uploads/
+uploads/*
 
-# Python virtual environment
+# Python virtual environments
 venv/
 .venv/
+
+# IDE settings
+.vscode/
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
+
+# Datasets
+Datasets/
+
+# Old model files
+model.pkl
+vectorizer.pkl
