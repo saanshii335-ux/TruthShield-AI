@@ -419,7 +419,12 @@ Use professional, clear and evidence-based language.
 
     try:
 
-        response = gemini_model.generate_content(prompt)
+        response = gemini_model.generate_content(
+        prompt,
+        generation_config={
+        "temperature": 0
+        }
+        )
 
         if not response.text:
             return None
